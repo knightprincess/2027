@@ -1,235 +1,493 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienes un Mensaje para Ti · 2027</title>
+:root {
+  --bg-navy: #161d31;
+  --bg-deep: #0e1424;
+  --gold: #c6b072;
+  --gold-light: #e5d5a7;
+  --cream: #f6f2e9;
+  --paper: #f1ede4;
+  --text-dark: #25221e;
 
-  <!-- Fuentes de Google similares a las del video -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- Fondo estrellado animado + nubes -->
-  <canvas id="stars-canvas"></canvas>
-  <div class="clouds-bg" aria-hidden="true"></div>
+  --font-sans: "Montserrat", sans-serif;
+  --font-script: "Alex Brush", cursive;
+  --font-serif: "Cormorant Garamond", serif;
+}
 
-  <!-- Audio opcional (cambiá "cancion.mp3" por tu archivo en GitHub) -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="cancion.mp3" type="audio/mpeg" />
-  </audio>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  <main id="app">
-    <!-- ========== PANTALLA 1: PORTADA ========== -->
-    <section id="step-1" class="screen active">
-      <div class="container hero-container">
-        <div class="hero-title-wrap">
-          <span class="year-tag">(2026)</span>
-          <h1 class="hero-title">
-            <span class="sans-bold">Tienes un</span><br />
-            <span class="script-big">Mensaje</span>
-            <span class="sans-bold small-inline">para</span>
-            <span class="script-big ti-offset">Ti</span>
-          </h1>
-          <span class="subtitle-tag">(feliz año nuevo)</span>
-        </div>
+html,
+body {
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 0%, #232d48 0%, var(--bg-navy) 55%, var(--bg-deep) 100%);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
-        <p class="italic-quote mt-md">
-          Puede que esta noche no podamos recibir<br />
-          el año tomados de la mano,<br />
-          pero hay algo que sí quiero que sepas:
-        </p>
+/* Fondo de estrellas y nubes */
+#stars-canvas,
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
 
-        <!-- Marco corazón con lazo (podés reemplazar el src por tu foto/gif) -->
-        <div class="heart-frame-wrap">
-          <svg class="heart-ribbon-svg" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="heartClip">
-                <path d="M160,255 C160,255 30,175 30,90 C30,45 68,20 105,20 C130,20 150,35 160,55 C170,35 190,20 215,20 C252,20 290,45 290,90 C290,175 160,255 160,255 Z" />
-              </clipPath>
-            </defs>
-            <!-- Borde exterior dorado -->
-            <path
-              d="M160,262 C160,262 22,180 22,90 C22,40 64,12 105,12 C132,12 151,28 160,46 C169,28 188,12 215,12 C256,12 298,40 298,90 C298,180 160,262 160,262 Z"
-              fill="none"
-              stroke="#e5d5a7"
-              stroke-width="3"
-            />
-            <!-- Imagen/Silueta dentro del corazón -->
-            <rect width="320" height="290" fill="#d9dde4" clip-path="url(#heartClip)" />
-            <!-- Si tenés una foto o gif de manos, descomenta la línea de abajo: -->
-            <!-- <image href="manos.gif" x="20" y="15" width="280" height="250" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip)" /> -->
-            <path d="M55,220 Q115,155 155,195 Q165,175 195,180 L250,235 L60,255 Z" fill="#1e222b" clip-path="url(#heartClip)" opacity="0.92" />
-            <!-- Lazo superior -->
-            <path d="M160,42 C135,5 95,20 118,52 C130,66 152,55 160,45 C168,55 190,66 202,52 C225,20 185,5 160,42 Z" fill="#f3ebd2" stroke="#b89f61" stroke-width="2" />
-            <circle cx="160" cy="46" r="8" fill="#e5d5a7" stroke="#b89f61" stroke-width="1.5" />
-          </svg>
-        </div>
+#confetti-canvas {
+  z-index: 50;
+}
 
-        <p class="italic-quote">
-          mi primer pensamiento bonito<br />
-          para este 2027 eres tú.
-        </p>
+.clouds-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 22% at 50% 4%, rgba(255, 255, 255, 0.14), transparent 72%),
+    radial-gradient(ellipse 45% 18% at 15% 18%, rgba(255, 255, 255, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 20% at 85% 92%, rgba(255, 255, 255, 0.1), transparent 72%);
+}
 
-        <button class="pill-btn mt-md" onclick="goToStep(2)">ver mensaje</button>
-      </div>
-    </section>
+main {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
 
-    <!-- ========== PANTALLA 2: SOBRE ========== -->
-    <section id="step-2" class="screen">
-      <div class="container center-col">
-        <div class="envelope-header">
-          <span class="year-tag right-year">(2026)</span>
-          <h2 class="sans-condensed-title">TIENES UN</h2>
-          <span class="script-big overlap-top">Mensaje</span>
-        </div>
+.screen {
+  display: none;
+  min-height: 100svh;
+  padding: 48px 20px 64px;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.6s ease;
+}
 
-        <div class="envelope-card" id="open-envelope-btn" role="button" tabindex="0" aria-label="Abrir sobre">
-          <div class="envelope-flap"></div>
-          <div class="envelope-body">
-            <p class="env-label">CON CARIÑO DE:</p>
-            <p class="env-name">Aile</p>
+.screen.active {
+  display: flex;
+}
 
-            <div class="wax-seal">
-              <span>♥</span>
-            </div>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-            <p class="env-label mt-sm">PARA MI AMOR:</p>
-            <p class="env-name">Tati</p>
-          </div>
-        </div>
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
 
-        <p class="italic-quote mt-md">Haz clic sobre la carta<br />para leerla.</p>
-      </div>
-    </section>
+.center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-    <!-- ========== PANTALLA 3: CARTA CORTA + TOCADISCOS ========== -->
-    <section id="step-3" class="screen">
-      <div class="container center-col">
-        <h2 class="hero-title compact-title">
-          <span class="script-big">Una</span>
-          <span class="sans-bold">carta</span><br />
-          <span class="sans-bold small-inline">para</span>
-          <span class="script-big ti-offset">Ti</span>
-        </h2>
+/* Tipografías */
+.hero-title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: 12px;
+}
 
-        <!-- Tarjeta de carta inclinada -->
-        <div class="letter-preview-card" onclick="goToStep(4)">
-          <div class="letter-paper">
-            <p>
-              Antes de que comience este nuevo año, quiero detenerme un ratito
-              para decirte gracias. Gracias por cada conversación, por cada
-              sonrisa que me regalaste incluso desde lejos, por tu cariño y por
-              hacerte presente en tantos momentos de mi vida.
-            </p>
-            <div class="stamp-mark">1973<br />PAID 9.50</div>
-          </div>
-        </div>
+.year-tag {
+  position: absolute;
+  top: -4px;
+  right: -28px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
 
-        <p class="italic-quote mt-sm">click para leer completo</p>
-        <button class="arrow-btn" onclick="goToStep(4)" aria-label="Siguiente">→</button>
+.right-year {
+  top: 0;
+  right: -46px;
+}
 
-        <!-- Separador y bloque de vinilo -->
-        <div class="vinyl-section mt-lg">
-          <p class="script-phrase">Lo más genial de mi<br />año fue tenerte.</p>
+.subtitle-tag {
+  display: block;
+  text-align: left;
+  font-size: 0.82rem;
+  margin-top: -12px;
+  margin-left: 16px;
+  opacity: 0.85;
+}
 
-          <div class="vinyl-row">
-            <div class="turntable-card">
-              <div class="vinyl-disc" id="vinyl-disc" onclick="toggleMusic()">
-                <div class="vinyl-center">
-                  <span id="play-icon">▶</span>
-                </div>
-              </div>
-              <div class="tonearm" id="tonearm"></div>
-              <button class="play-music-label" onclick="toggleMusic()">
-                PLAY THE MUSIC
-              </button>
-            </div>
-            <p class="italic-side">Cada vez que<br />escucho esta<br />canción<br />pienso en ti.</p>
-          </div>
+.hero-title {
+  line-height: 0.92;
+  color: var(--cream);
+}
 
-          <p class="italic-quote mt-md">
-            Porque incluso a la<br />
-            distancia hemos creado<br />
-            momentos que nunca<br />
-            quiero olvidar...
-          </p>
-          <button class="arrow-btn" onclick="goToStep(4)" aria-label="Ir a la carta completa">↓</button>
-        </div>
-      </div>
-    </section>
+.sans-bold {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 9vw, 3.2rem);
+  letter-spacing: -0.04em;
+}
 
-    <!-- ========== PANTALLA 4: CARTA COMPLETA ========== -->
-    <section id="step-4" class="screen">
-      <div class="container center-col">
-        <div class="full-letter-box">
-          <div class="pixel-corner tl"></div>
-          <div class="pixel-corner tr"></div>
-          <div class="letter-scroll-text">
-            <p>
-              Mi amor, Antes de que comience este nuevo año, quiero detenerme un
-              ratito para decirte gracias. Gracias por cada conversación, por
-              cada sonrisa que me regalaste incluso desde lejos, por tu cariño y
-              por hacerte presente en tantos momentos de mi vida.
-            </p>
-            <p>
-              El 2026 tuvo días de todo tipo, pero entre sus mejores regalos
-              estás tú. Y aunque a veces quisiera acortar la distancia con un
-              abrazo, me hace feliz saber que, incluso con kilómetros de por
-              medio, seguimos encontrando maneras de querernos.
-            </p>
-            <p>
-              Hoy deseo que el 2027 te trate bonito. Que te acerque a tus
-              sueños, que te regale tranquilidad, salud, alegrías y muchas
-              razones para sentirte orgullosa de ti. Y deseo también que nos
-              encuentre creciendo, cuidándonos y construyendo más recuerdos
-              juntos.
-            </p>
-            <p>
-              No sé exactamente qué traerá este año, pero sí sé algo: quiero
-              seguir compartiéndolo contigo. Quiero más llamadas, más risas,
-              más planes, más fechas especiales y, sobre todo, ese abrazo que
-              tenemos pendiente. Feliz Año Nuevo, mi vida.
-            </p>
-          </div>
-          <div class="flower-ascii" aria-hidden="true">✿</div>
-          <div class="pixel-corner bl"></div>
-          <div class="pixel-corner br"></div>
-        </div>
+.sans-condensed-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 8.5vw, 2.9rem);
+  letter-spacing: -0.05em;
+}
 
-        <button class="pill-btn mt-md" onclick="goToStep(5)">ver sorpresa</button>
-      </div>
-    </section>
+.script-big {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 13vw, 4.6rem);
+  color: var(--cream);
+  display: inline-block;
+  line-height: 0.8;
+}
 
-    <!-- ========== PANTALLA 5: PREGUNTA FINAL ========== -->
-    <section id="step-5" class="screen">
-      <div class="container center-col">
-        <h2 class="final-question">
-          <span class="sans-bold big-q">¿Y si</span><br />
-          <span class="script-big giant">Juntos?</span>
-        </h2>
-        <p class="subtitle-clean mt-sm">¿Me acompañas por<br />otros 365 días?</p>
-        <button class="pill-btn mt-md" id="yes-btn" onclick="celebrate()">¡Sí quiero!</button>
-      </div>
-    </section>
+.small-inline {
+  font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+  vertical-align: middle;
+}
 
-    <!-- ========== PANTALLA 6: CELEBRACIÓN ========== -->
-    <section id="step-6" class="screen">
-      <div class="container center-col">
-        <h2 class="sans-bold celebration-text">
-          ¡Tenemos un<br />2027 por vivir!
-        </h2>
-        <button class="arrow-btn mt-lg" onclick="goToStep(1)" title="Volver al inicio">↺</button>
-      </div>
-    </section>
-  </main>
+.ti-offset {
+  margin-left: 2px;
+}
 
-  <canvas id="confetti-canvas"></canvas>
-  <script src="script.js"></script>
-</body>
-</html>
+.overlap-top {
+  margin-top: -22px;
+}
+
+.italic-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--cream);
+}
+
+.subtitle-clean {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.mt-sm { margin-top: 14px; }
+.mt-md { margin-top: 26px; }
+.mt-lg { margin-top: 44px; }
+
+/* Marco corazón */
+.heart-frame-wrap {
+  width: 260px;
+  margin: 18px auto 14px;
+}
+
+.heart-ribbon-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+
+/* Botones dorados */
+.pill-btn {
+  background: var(--gold);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  padding: 13px 38px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: scale(1.04);
+  background: #d2bd82;
+}
+
+.arrow-btn {
+  background: transparent;
+  border: none;
+  color: var(--gold-light);
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s ease;
+}
+
+.arrow-btn:hover {
+  transform: translateX(4px);
+}
+
+/* Sobre (Pantalla 2) */
+.envelope-header {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.envelope-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--paper);
+  color: var(--text-dark);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 36px 24px 32px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.envelope-card:hover {
+  transform: translateY(-4px);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(180deg, #e7e1d4 0%, #f1ede4 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.envelope-body {
+  position: relative;
+  z-index: 2;
+}
+
+.env-label {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #4f4b44;
+}
+
+.env-name {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: #2c2822;
+}
+
+.wax-seal {
+  width: 58px;
+  height: 58px;
+  margin: 12px auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e7d192, #b79647 75%, #8f722d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff4d1;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Vista previa carta (Pantalla 3) */
+.compact-title {
+  margin-bottom: 24px;
+}
+
+.letter-preview-card {
+  width: 100%;
+  max-width: 310px;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease;
+}
+
+.letter-preview-card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.letter-paper {
+  background: #ede6d6;
+  color: #2f2a24;
+  padding: 28px 24px 36px;
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.stamp-mark {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  border: 1px solid rgba(50, 45, 38, 0.45);
+  border-radius: 50%;
+  padding: 8px 6px;
+  font-family: monospace;
+  font-style: normal;
+  font-size: 0.55rem;
+  transform: rotate(-12deg);
+  opacity: 0.65;
+}
+
+/* Tocadiscos / Vinilo */
+.script-phrase {
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.vinyl-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.turntable-card {
+  width: 240px;
+  height: 185px;
+  background: var(--gold);
+  border-radius: 12px;
+  position: relative;
+  padding-top: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.vinyl-disc {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #141414 0px, #141414 2px, #252525 3px, #141414 5px);
+  margin: -50px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.vinyl-disc.spinning {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-center {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 1.2rem;
+}
+
+.tonearm {
+  position: absolute;
+  left: 24px;
+  top: 26px;
+  width: 6px;
+  height: 92px;
+  background: #d9d9d9;
+  border-radius: 3px;
+  transform-origin: top center;
+  transform: rotate(-16deg);
+  transition: transform 0.35s ease;
+}
+
+.tonearm.playing {
+  transform: rotate(12deg);
+}
+
+.play-music-label {
+  margin-top: 48px;
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.italic-side {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  text-align: left;
+  line-height: 1.3;
+}
+
+/* Carta completa (Pantalla 4) */
+.full-letter-box {
+  position: relative;
+  padding: 28px 24px 36px;
+  border: 1px solid rgba(229, 213, 167, 0.25);
+  border-radius: 8px;
+  background: rgba(14, 20, 36, 0.55);
+}
+
+.letter-scroll-text p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  color: var(--cream);
+}
+
+.flower-ascii {
+  font-size: 2rem;
+  color: var(--gold-light);
+  opacity: 0.85;
+  margin-top: 8px;
+}
+
+.pixel-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(229, 213, 167, 0.5);
+}
+.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+/* Final (Pantallas 5 y 6) */
+.big-q {
+  font-size: clamp(2.8rem, 11vw, 3.8rem);
+}
+
+.giant {
+  font-size: clamp(4.2rem, 16vw, 5.6rem);
+  margin-top: -10px;
+}
+
+.celebration-text {
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  line-height: 1.05;
+}
