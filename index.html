@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienes un Mensaje para Ti · 2027</title>
+
+  <!-- Fuentes de Google similares a las del video -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo estrellado animado + nubes -->
+  <canvas id="stars-canvas"></canvas>
+  <div class="clouds-bg" aria-hidden="true"></div>
+
+  <!-- Audio opcional (cambiá "cancion.mp3" por tu archivo en GitHub) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main id="app">
+    <!-- ========== PANTALLA 1: PORTADA ========== -->
+    <section id="step-1" class="screen active">
+      <div class="container hero-container">
+        <div class="hero-title-wrap">
+          <span class="year-tag">(2026)</span>
+          <h1 class="hero-title">
+            <span class="sans-bold">Tienes un</span><br />
+            <span class="script-big">Mensaje</span>
+            <span class="sans-bold small-inline">para</span>
+            <span class="script-big ti-offset">Ti</span>
+          </h1>
+          <span class="subtitle-tag">(feliz año nuevo)</span>
+        </div>
+
+        <p class="italic-quote mt-md">
+          Puede que esta noche no podamos recibir<br />
+          el año tomados de la mano,<br />
+          pero hay algo que sí quiero que sepas:
+        </p>
+
+        <!-- Marco corazón con lazo (podés reemplazar el src por tu foto/gif) -->
+        <div class="heart-frame-wrap">
+          <svg class="heart-ribbon-svg" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="heartClip">
+                <path d="M160,255 C160,255 30,175 30,90 C30,45 68,20 105,20 C130,20 150,35 160,55 C170,35 190,20 215,20 C252,20 290,45 290,90 C290,175 160,255 160,255 Z" />
+              </clipPath>
+            </defs>
+            <!-- Borde exterior dorado -->
+            <path
+              d="M160,262 C160,262 22,180 22,90 C22,40 64,12 105,12 C132,12 151,28 160,46 C169,28 188,12 215,12 C256,12 298,40 298,90 C298,180 160,262 160,262 Z"
+              fill="none"
+              stroke="#e5d5a7"
+              stroke-width="3"
+            />
+            <!-- Imagen/Silueta dentro del corazón -->
+            <rect width="320" height="290" fill="#d9dde4" clip-path="url(#heartClip)" />
+            <!-- Si tenés una foto o gif de manos, descomenta la línea de abajo: -->
+            <!-- <image href="manos.gif" x="20" y="15" width="280" height="250" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip)" /> -->
+            <path d="M55,220 Q115,155 155,195 Q165,175 195,180 L250,235 L60,255 Z" fill="#1e222b" clip-path="url(#heartClip)" opacity="0.92" />
+            <!-- Lazo superior -->
+            <path d="M160,42 C135,5 95,20 118,52 C130,66 152,55 160,45 C168,55 190,66 202,52 C225,20 185,5 160,42 Z" fill="#f3ebd2" stroke="#b89f61" stroke-width="2" />
+            <circle cx="160" cy="46" r="8" fill="#e5d5a7" stroke="#b89f61" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <p class="italic-quote">
+          mi primer pensamiento bonito<br />
+          para este 2027 eres tú.
+        </p>
+
+        <button class="pill-btn mt-md" onclick="goToStep(2)">ver mensaje</button>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 2: SOBRE ========== -->
+    <section id="step-2" class="screen">
+      <div class="container center-col">
+        <div class="envelope-header">
+          <span class="year-tag right-year">(2026)</span>
+          <h2 class="sans-condensed-title">TIENES UN</h2>
+          <span class="script-big overlap-top">Mensaje</span>
+        </div>
+
+        <div class="envelope-card" id="open-envelope-btn" role="button" tabindex="0" aria-label="Abrir sobre">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <p class="env-label">CON CARIÑO DE:</p>
+            <p class="env-name">Aile</p>
+
+            <div class="wax-seal">
+              <span>♥</span>
+            </div>
+
+            <p class="env-label mt-sm">PARA MI AMOR:</p>
+            <p class="env-name">Tati</p>
+          </div>
+        </div>
+
+        <p class="italic-quote mt-md">Haz clic sobre la carta<br />para leerla.</p>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 3: CARTA CORTA + TOCADISCOS ========== -->
+    <section id="step-3" class="screen">
+      <div class="container center-col">
+        <h2 class="hero-title compact-title">
+          <span class="script-big">Una</span>
+          <span class="sans-bold">carta</span><br />
+          <span class="sans-bold small-inline">para</span>
+          <span class="script-big ti-offset">Ti</span>
+        </h2>
+
+        <!-- Tarjeta de carta inclinada -->
+        <div class="letter-preview-card" onclick="goToStep(4)">
+          <div class="letter-paper">
+            <p>
+              Antes de que comience este nuevo año, quiero detenerme un ratito
+              para decirte gracias. Gracias por cada conversación, por cada
+              sonrisa que me regalaste incluso desde lejos, por tu cariño y por
+              hacerte presente en tantos momentos de mi vida.
+            </p>
+            <div class="stamp-mark">1973<br />PAID 9.50</div>
+          </div>
+        </div>
+
+        <p class="italic-quote mt-sm">click para leer completo</p>
+        <button class="arrow-btn" onclick="goToStep(4)" aria-label="Siguiente">→</button>
+
+        <!-- Separador y bloque de vinilo -->
+        <div class="vinyl-section mt-lg">
+          <p class="script-phrase">Lo más genial de mi<br />año fue tenerte.</p>
+
+          <div class="vinyl-row">
+            <div class="turntable-card">
+              <div class="vinyl-disc" id="vinyl-disc" onclick="toggleMusic()">
+                <div class="vinyl-center">
+                  <span id="play-icon">▶</span>
+                </div>
+              </div>
+              <div class="tonearm" id="tonearm"></div>
+              <button class="play-music-label" onclick="toggleMusic()">
+                PLAY THE MUSIC
+              </button>
+            </div>
+            <p class="italic-side">Cada vez que<br />escucho esta<br />canción<br />pienso en ti.</p>
+          </div>
+
+          <p class="italic-quote mt-md">
+            Porque incluso a la<br />
+            distancia hemos creado<br />
+            momentos que nunca<br />
+            quiero olvidar...
+          </p>
+          <button class="arrow-btn" onclick="goToStep(4)" aria-label="Ir a la carta completa">↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 4: CARTA COMPLETA ========== -->
+    <section id="step-4" class="screen">
+      <div class="container center-col">
+        <div class="full-letter-box">
+          <div class="pixel-corner tl"></div>
+          <div class="pixel-corner tr"></div>
+          <div class="letter-scroll-text">
+            <p>
+              Mi amor, Antes de que comience este nuevo año, quiero detenerme un
+              ratito para decirte gracias. Gracias por cada conversación, por
+              cada sonrisa que me regalaste incluso desde lejos, por tu cariño y
+              por hacerte presente en tantos momentos de mi vida.
+            </p>
+            <p>
+              El 2026 tuvo días de todo tipo, pero entre sus mejores regalos
+              estás tú. Y aunque a veces quisiera acortar la distancia con un
+              abrazo, me hace feliz saber que, incluso con kilómetros de por
+              medio, seguimos encontrando maneras de querernos.
+            </p>
+            <p>
+              Hoy deseo que el 2027 te trate bonito. Que te acerque a tus
+              sueños, que te regale tranquilidad, salud, alegrías y muchas
+              razones para sentirte orgullosa de ti. Y deseo también que nos
+              encuentre creciendo, cuidándonos y construyendo más recuerdos
+              juntos.
+            </p>
+            <p>
+              No sé exactamente qué traerá este año, pero sí sé algo: quiero
+              seguir compartiéndolo contigo. Quiero más llamadas, más risas,
+              más planes, más fechas especiales y, sobre todo, ese abrazo que
+              tenemos pendiente. Feliz Año Nuevo, mi vida.
+            </p>
+          </div>
+          <div class="flower-ascii" aria-hidden="true">✿</div>
+          <div class="pixel-corner bl"></div>
+          <div class="pixel-corner br"></div>
+        </div>
+
+        <button class="pill-btn mt-md" onclick="goToStep(5)">ver sorpresa</button>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 5: PREGUNTA FINAL ========== -->
+    <section id="step-5" class="screen">
+      <div class="container center-col">
+        <h2 class="final-question">
+          <span class="sans-bold big-q">¿Y si</span><br />
+          <span class="script-big giant">Juntos?</span>
+        </h2>
+        <p class="subtitle-clean mt-sm">¿Me acompañas por<br />otros 365 días?</p>
+        <button class="pill-btn mt-md" id="yes-btn" onclick="celebrate()">¡Sí quiero!</button>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 6: CELEBRACIÓN ========== -->
+    <section id="step-6" class="screen">
+      <div class="container center-col">
+        <h2 class="sans-bold celebration-text">
+          ¡Tenemos un<br />2027 por vivir!
+        </h2>
+        <button class="arrow-btn mt-lg" onclick="goToStep(1)" title="Volver al inicio">↺</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
